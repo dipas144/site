@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>NEXUS GEAR — Loja Gamer</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --neon:#00f5ff; --neon2:#ff003c; --gold:#ffd700; --ig:#e1306c;
+  --green:#00e676; --orange:#ff6d00;
+  --bg:#060910; --bg2:#0b1120; --card:#0f1828; --card2:#141e32;
+  --border:#1e2d48; --text:#b8cce0; --white:#fff;
+  --radius:14px; --shadow:0 8px 32px rgba(0,0,0,0.6);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--neon);border-radius:3px}
+img{max-width:100%;display:block}
+
+/* ======= HEADER ======= */
+header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(6,9,16,0.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 16px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.3rem;color:var(--white);letter-spacing:1px;cursor:pointer}
+.logo span{color:var(--neon)}
+.header-right{display:flex;align-items:center;gap:10px}
+.search-btn,.cart-btn-hdr{background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:8px;border-radius:10px;transition:background 0.2s}
+.search-btn:hover,.cart-btn-hdr:hover{background:rgba(255,255,255,0.07)}
+.cart-btn-hdr{position:relative}
+.cart-badge{position:absolute;top:4px;right:4px;background:var(--neon2);color:#fff;border-radius:50%;width:17px;height:17px;font-size:0.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace}
+.icon{font-size:1.3rem}
+
+/* ======= SEARCH BAR ======= */
+.search-bar-wrap{
+  display:none;position:fixed;top:60px;left:0;right:0;z-index:199;
+  background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 16px;
+}
+.search-bar-wrap.open{display:block}
+.search-input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--white);font-family:'Inter',sans-serif;font-size:1rem;outline:none}
+.search-input:focus{border-color:var(--neon)}
+.search-input::placeholder{color:#4a5a7a}
+
+/* ======= IG BANNER ======= */
+.ig-banner{
+  background:linear-gradient(135deg,#130a18,#1c0f28);
+  border-bottom:1px solid rgba(225,48,108,0.2);
+  padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.ig-banner-txt{font-size:0.8rem;color:#a070a0;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ig-handle{font-weight:700;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ig-btn{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);border:none;border-radius:20px;padding:7px 14px;color:#fff;font-weight:700;font-size:0.72rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+
+/* ======= HERO ======= */
+.hero{
+  padding:40px 16px 32px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%, rgba(0,245,255,0.07) 0%, transparent 70%);
+}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,245,255,0.1);border:1px solid rgba(0,245,255,0.25);color:var(--neon);font-size:0.72rem;font-weight:700;letter-spacing:2px;padding:5px 14px;border-radius:20px;margin-bottom:16px}
+.hero h1{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(1.8rem,7vw,3.5rem);line-height:1.15;color:var(--white);margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 24px rgba(0,245,255,0.4)}
+.hero p{font-size:0.95rem;color:#7a90b0;max-width:420px;margin:0 auto 24px;line-height:1.65}
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* ======= TRUST BAR ======= */
+.trust-bar{
+  display:flex;overflow-x:auto;gap:0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:rgba(13,21,38,0.7);scrollbar-width:none;
+}
+.trust-bar::-webkit-scrollbar{display:none}
+.trust-item{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:14px 20px;min-width:110px;gap:4px;
+  border-right:1px solid var(--border);
+}
+.trust-item:last-child{border-right:none}
+.trust-icon{font-size:1.3rem}
+.trust-val{font-family:'Orbitron',monospace;font-weight:900;font-size:0.85rem;color:var(--neon)}
+.trust-lbl{font-size:0.68rem;color:#5a6a8a;letter-spacing:0.5px;text-transform:uppercase;text-align:center}
+
+/* ======= SECTION ======= */
+.section{padding:28px 16px;max-width:1200px;margin:0 auto}
+.section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:10px}
+.section-title{font-family:'Orbitron',monospace;font-size:1rem;font-weight:900;color:var(--white);display:flex;align-items:center;gap:10px}
+.section-title::before{content:'';width:3px;height:22px;background:linear-gradient(var(--neon),var(--neon2));border-radius:2px;flex-shrink:0}
+.see-all{color:var(--neon);font-size:0.8rem;font-weight:700;cursor:pointer;letter-spacing:0.5px;white-space:nowrap}
+
+/* ======= CATEGORIES ======= */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:8px 14px;font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.cat:hover,.cat.active{background:rgba(0,245,255,0.1);border-color:var(--neon);color:var(--neon)}
+
+/* ======= PRODUCTS GRID ======= */
+.products-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:600px){.products-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.products-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* ======= PRODUCT CARD ======= */
+.pcard{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;cursor:pointer;position:relative;
+  transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s;
+  display:flex;flex-direction:column;
+}
+.pcard:active{transform:scale(0.97)}
+.pcard:hover{border-color:rgba(0,245,255,0.3);box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+.pcard-img{height:150px;background:linear-gradient(135deg,#0a1020,#152030);display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden}
+.pcard-img img{width:100%;height:100%;object-fit:cover}
+
+/* DISCOUNT BADGE — big & visible */
+.disc-badge{
+  position:absolute;top:8px;right:8px;
+  background:var(--neon2);color:#fff;
+  border-radius:8px;padding:4px 8px;
+  font-weight:800;font-size:0.75rem;font-family:'Orbitron',monospace;
+  box-shadow:0 2px 10px rgba(255,0,60,0.5);
+  z-index:2;
+}
+.label-badge{position:absolute;top:8px;left:8px;z-index:2;font-weight:700;font-size:0.62rem;font-family:'Orbitron',monospace;padding:3px 8px;border-radius:5px;letter-spacing:0.5px}
+.badge-new{background:var(--neon);color:#000}
+.badge-hot{background:var(--gold);color:#000}
+.badge-sale{background:var(--neon2);color:#fff}
+
+.pcard-body{padding:10px;flex:1;display:flex;flex-direction:column;gap:5px}
+.pcard-brand{font-size:0.68rem;color:var(--neon);text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.pcard-name{font-size:0.88rem;font-weight:700;color:var(--white);line-height:1.3;flex:1}
+.pcard-stars{display:flex;align-items:center;gap:3px;font-size:0.75rem}
+.pcard-stars .s-lit{color:var(--gold)}
+.pcard-stars .s-dim{color:#2a3a5a}
+.pcard-stars .rev{color:#4a5a7a;font-size:0.68rem;margin-left:2px}
+
+/* PRICE — prominent discount */
+.pcard-price{display:flex;flex-direction:column;gap:1px;margin-top:4px}
+.pcard-old{color:#4a5a7a;font-size:0.75rem;text-decoration:line-through}
+.pcard-curr{font-family:'Orbitron',monospace;font-weight:900;font-size:1rem;color:var(--white)}
+.pcard-saving{color:var(--green);font-size:0.72rem;font-weight:700}
+.pcard-installment{font-size:0.68rem;color:#5a6a8a}
+
+.pcard-actions{display:flex;gap:6px;padding:10px;padding-top:0}
+.btn-cart{flex:1;background:linear-gradient(135deg,var(--neon),#0080ff);border:none;border-radius:8px;padding:10px;color:#000;font-weight:800;font-size:0.72rem;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-review{background:transparent;border:1px solid #2a3a1a;border-radius:8px;padding:10px 10px;color:var(--gold);font-size:0.82rem;cursor:pointer}
+
+/* ======= FEATURED ======= */
+.featured{
+  margin:0 16px 16px;
+  background:linear-gradient(135deg,#0d1526,#152540,#0a1528);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;overflow:hidden;position:relative;
+}
+.featured::before{content:'';position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:200px;height:200px;background:radial-gradient(circle,rgba(0,245,255,0.07),transparent 70%)}
+.featured-tag{font-size:0.65rem;font-family:'Orbitron',monospace;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.featured-name{font-family:'Orbitron',monospace;font-weight:900;font-size:1.2rem;color:var(--white);line-height:1.2;margin-bottom:6px}
+.featured-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.featured-price{font-family:'Orbitron',monospace;font-size:1.6rem;font-weight:900;color:var(--neon)}
+.featured-old{color:#4a5a7a;font-size:0.9rem;text-decoration:line-through}
+.featured-saving{color:var(--green);font-size:0.85rem;font-weight:700}
+.featured-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+
+/* ======= BUTTONS ======= */
+.btn-primary{background:linear-gradient(135deg,var(--neon),#0080ff);border:none;border-radius:10px;padding:13px 22px;color:#000;font-weight:800;font-size:0.85rem;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;font-family:'Inter',sans-serif}
+.btn-primary:active{transform:scale(0.97)}
+.btn-secondary{background:transparent;border:1.5px solid var(--border);border-radius:10px;padding:13px 22px;color:var(--text);font-weight:700;font-size:0.85rem;cursor:pointer;transition:border-color 0.2s,color 0.2s;font-family:'Inter',sans-serif}
+.btn-secondary:hover{border-color:var(--neon);color:var(--neon)}
+
+/* ======= PRODUCT PAGE (overlay) ======= */
+.product-page{
+  display:none;position:fixed;inset:0;z-index:300;
+  background:var(--bg);overflow-y:auto;
+  animation:slideUp 0.3s ease;
+}
+.product-page.open{display:block}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+.pp-header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(6,9,16,0.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 16px;height:56px;display:flex;align-items:center;gap:12px;
+}
+.pp-back{background:none;border:none;cursor:pointer;color:var(--text);font-size:1rem;display:flex;align-items:center;gap:6px;font-weight:600;padding:8px 0}
+.pp-back:hover{color:var(--neon)}
+.pp-title{font-weight:700;color:var(--white);font-size:0.95rem;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Photo gallery */
+.pp-gallery{position:relative;background:linear-gradient(135deg,#08101e,#101a30)}
+.pp-main-img{width:100%;height:280px;object-fit:contain;display:flex;align-items:center;justify-content:center;font-size:7rem}
+.pp-main-img img{width:100%;height:100%;object-fit:contain}
+.pp-thumbs{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
+.pp-thumbs::-webkit-scrollbar{display:none}
+.pp-thumb{
+  flex:0 0 68px;height:68px;border-radius:8px;
+  border:2px solid var(--border);overflow:hidden;cursor:pointer;
+  background:var(--card);display:flex;align-items:center;justify-content:center;font-size:2rem;
+  transition:border-color 0.2s;
+}
+.pp-thumb.active{border-color:var(--neon)}
+.pp-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* Add more photos */
+.pp-add-photo{
+  flex:0 0 68px;height:68px;border-radius:8px;
+  border:2px dashed var(--border);overflow:hidden;cursor:pointer;
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;color:#4a5a7a;position:relative;transition:border-color 0.2s;
+}
+.pp-add-photo:hover{border-color:var(--neon)}
+.pp-add-photo input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+
+.pp-body{padding:16px}
+
+/* discount block */
+.pp-discount-block{
+  background:linear-gradient(135deg,rgba(255,0,60,0.12),rgba(255,0,60,0.05));
+  border:1px solid rgba(255,0,60,0.25);border-radius:12px;
+  padding:14px 16px;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.pp-discount-pct{font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;color:var(--neon2)}
+.pp-discount-info{display:flex;flex-direction:column;gap:2px}
+.pp-discount-saving{font-weight:800;font-size:0.95rem;color:var(--green)}
+.pp-discount-limited{font-size:0.75rem;color:#7a5a5a}
+
+.pp-brand{font-size:0.72rem;color:var(--neon);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:4px}
+.pp-name{font-family:'Orbitron',monospace;font-weight:900;font-size:1.2rem;color:var(--white);line-height:1.3;margin-bottom:10px}
+
+.pp-price-box{margin-bottom:16px}
+.pp-old{color:#4a5a7a;font-size:0.88rem;text-decoration:line-through}
+.pp-curr{font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;color:var(--white);line-height:1}
+.pp-installment{font-size:0.82rem;color:#5a6a8a;margin-top:3px}
+.pp-pix{color:var(--green);font-size:0.82rem;font-weight:700;margin-top:2px}
+
+.pp-stars{display:flex;align-items:center;gap:4px;margin-bottom:16px}
+.pp-stars .s-lit{color:var(--gold);font-size:1rem}
+.pp-stars .s-dim{color:#2a3a5a;font-size:1rem}
+.pp-stars .rev-count{font-size:0.82rem;color:#4a5a7a;margin-left:4px}
+
+/* Trust badges */
+.trust-badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.trust-badge{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+.trust-badge-icon{font-size:1.2rem;flex-shrink:0}
+.trust-badge-txt{font-size:0.78rem;color:var(--text);line-height:1.3;font-weight:500}
+.trust-badge-txt strong{color:var(--white);display:block;font-size:0.82rem}
+
+.pp-desc{font-size:0.88rem;color:#7a90b0;line-height:1.7;margin-bottom:20px}
+
+/* Sticky buy bar */
+.pp-buy-bar{
+  position:sticky;bottom:0;z-index:10;
+  background:rgba(9,13,24,0.97);backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);
+  padding:12px 16px;display:flex;gap:10px;align-items:center;
+}
+.pp-buy-price{display:flex;flex-direction:column}
+.pp-buy-price-old{font-size:0.72rem;color:#4a5a7a;text-decoration:line-through}
+.pp-buy-price-curr{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:900;color:var(--white)}
+.pp-buy-btn{flex:1;background:linear-gradient(135deg,var(--neon),#0080ff);border:none;border-radius:12px;padding:15px;color:#000;font-weight:800;font-size:0.95rem;cursor:pointer;font-family:'Inter',sans-serif;transition:transform 0.15s}
+.pp-buy-btn:active{transform:scale(0.97)}
+.pp-review-btn{background:transparent;border:1.5px solid var(--border);border-radius:12px;padding:15px 14px;color:var(--gold);font-size:1rem;cursor:pointer}
+
+/* Reviews inside product page */
+.pp-reviews-section{padding:0 16px 100px}
+.pp-reviews-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pp-reviews-hdr-title{font-family:'Orbitron',monospace;font-size:0.95rem;font-weight:900;color:var(--white);display:flex;align-items:center;gap:8px}
+.pp-reviews-hdr-title::before{content:'';width:3px;height:18px;background:linear-gradient(var(--gold),var(--neon2));border-radius:2px}
+
+/* ======= REVIEWS LIST ======= */
+.reviews-wrap{display:flex;flex-direction:column;gap:12px}
+.rcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+.rcard-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:10px}
+.rcard-author{display:flex;align-items:center;gap:8px}
+.rcard-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--neon),#0080ff);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.8rem;color:#000;font-family:'Orbitron',monospace;flex-shrink:0}
+.rcard-name{font-weight:700;color:var(--white);font-size:0.9rem}
+.rcard-prod{font-size:0.72rem;color:var(--neon);opacity:0.7}
+.rcard-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.rcard-stars{color:var(--gold);font-size:0.85rem}
+.rcard-date{font-size:0.68rem;color:#3a4a6a}
+.rcard-text{font-size:0.85rem;color:#7a90b0;line-height:1.65;margin-bottom:8px}
+.rcard-ig{font-size:0.72rem;color:#4a3a4a}
+.rcard-ig a{color:var(--ig);font-weight:700;text-decoration:none}
+
+/* ======= MODALS ======= */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:400;align-items:flex-end;justify-content:center;backdrop-filter:blur(6px)}
+.overlay.open{display:flex}
+.sheet{
+  background:var(--bg2);border-radius:20px 20px 0 0;
+  border:1px solid var(--border);border-bottom:none;
+  padding:24px 20px 36px;width:100%;max-width:560px;
+  max-height:92vh;overflow-y:auto;
+  animation:sheetUp 0.3s ease;
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 20px}
+.sheet h2{font-family:'Orbitron',monospace;font-size:1.1rem;color:var(--white);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.sheet h2 span{color:var(--neon)}
+.sheet-sub{color:#5a6a8a;font-size:0.85rem;margin-bottom:20px}
+
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.form-label{font-size:0.72rem;color:var(--neon);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.form-input,.form-select,.form-textarea{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--white);font-family:'Inter',sans-serif;font-size:0.95rem;outline:none;transition:border-color 0.2s;width:100%}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--neon)}
+.form-textarea{resize:vertical;min-height:90px}
+.form-select option{background:var(--bg2)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* Photo upload multi */
+.photo-upload-area{border:2px dashed var(--border);border-radius:12px;padding:18px;text-align:center;cursor:pointer;background:var(--bg);position:relative;transition:border-color 0.2s}
+.photo-upload-area:hover{border-color:var(--neon)}
+.photo-upload-area input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.pu-icon{font-size:2rem;margin-bottom:4px}
+.pu-txt{font-size:0.82rem;color:#5a6a8a}
+.thumbs-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumb-prev{position:relative;width:60px;height:60px;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+.thumb-prev img{width:100%;height:100%;object-fit:cover}
+.thumb-del{position:absolute;top:2px;right:2px;background:var(--neon2);color:#fff;border:none;border-radius:50%;width:16px;height:16px;font-size:0.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+
+.emoji-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.eopt{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:1.2rem;cursor:pointer;transition:border-color 0.2s,transform 0.15s}
+.eopt.sel,.eopt:hover{border-color:var(--neon);transform:scale(1.1)}
+
+.sheet-actions{display:flex;gap:10px;margin-top:20px}
+.btn-sheet-cancel{flex:1;background:transparent;border:1.5px solid var(--border);border-radius:12px;padding:14px;color:var(--text);font-weight:700;font-size:0.85rem;cursor:pointer}
+.btn-sheet-save{flex:2;background:linear-gradient(135deg,var(--neon),#0080ff);border:none;border-radius:12px;padding:14px;color:#000;font-weight:800;font-size:0.85rem;cursor:pointer}
+.btn-sheet-save-gold{flex:2;background:linear-gradient(135deg,#ffd700,#ffaa00);border:none;border-radius:12px;padding:14px;color:#000;font-weight:800;font-size:0.85rem;cursor:pointer}
+
+/* Star picker */
+.star-row{display:flex;gap:10px;margin-top:4px}
+.spick{font-size:2rem;cursor:pointer;color:#2a3a5a;transition:color 0.15s,transform 0.15s}
+.spick.lit{color:var(--gold);transform:scale(1.12)}
+
+/* IG warning box */
+.ig-warn{background:rgba(225,48,108,0.07);border:1px solid rgba(225,48,108,0.2);border-radius:10px;padding:12px;font-size:0.82rem;color:#8a5a70;line-height:1.6;margin-bottom:14px}
+.ig-warn a{color:var(--ig);font-weight:700;text-decoration:none}
+
+/* ======= CART SHEET ======= */
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:400;align-items:flex-end;backdrop-filter:blur(6px)}
+.cart-overlay.open{display:flex}
+.cart-sheet{background:var(--bg2);border-radius:20px 20px 0 0;border:1px solid var(--border);border-bottom:none;width:100%;max-width:560px;margin:0 auto;max-height:85vh;display:flex;flex-direction:column;animation:sheetUp 0.3s ease}
+.cart-sheet-hdr{padding:16px 20px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-sheet-hdr h3{font-family:'Orbitron',monospace;font-size:0.95rem;color:var(--white)}
+.close-x{background:none;border:none;color:#5a6a8a;font-size:1.3rem;cursor:pointer;padding:4px}
+.cart-items-wrap{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.citem{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center}
+.citem-img{width:52px;height:52px;border-radius:8px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;overflow:hidden}
+.citem-img img{width:100%;height:100%;object-fit:cover}
+.citem-info{flex:1;min-width:0}
+.citem-name{font-weight:700;color:var(--white);font-size:0.85rem;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.citem-price{color:var(--neon);font-family:'Orbitron',monospace;font-size:0.82rem}
+.citem-qty{display:flex;align-items:center;gap:8px;margin-top:5px}
+.qty-btn{background:var(--bg);border:1px solid var(--border);color:var(--text);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.qty-val{font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--white);min-width:18px;text-align:center}
+.citem-del{background:none;border:none;color:#3a4a6a;cursor:pointer;font-size:1rem;flex-shrink:0}
+.empty-cart{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#3a4a6a;padding:40px}
+.empty-cart-ico{font-size:3.5rem}
+.empty-cart p{font-family:'Orbitron',monospace;font-size:0.8rem}
+.cart-footer{padding:16px 20px;border-top:1px solid var(--border)}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cart-total-lbl{font-weight:700;color:#7a90b0;font-size:0.85rem;text-transform:uppercase}
+.cart-total-val{font-family:'Orbitron',monospace;font-size:1.3rem;color:var(--neon)}
+.checkout-btn{width:100%;background:linear-gradient(135deg,var(--neon),#0080ff);border:none;border-radius:12px;padding:16px;color:#000;font-weight:800;font-size:0.95rem;cursor:pointer;font-family:'Inter',sans-serif}
+
+/* ======= CHECKOUT SHEET ======= */
+.success-box{display:none;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:20px 0}
+.success-box.show{display:flex}
+.success-ico{font-size:4rem}
+.success-box h3{font-family:'Orbitron',monospace;color:var(--neon);font-size:1rem}
+.success-box p{color:#5a6a8a;font-size:0.88rem;line-height:1.6}
+.success-ig{font-size:0.82rem;color:#7a5a7a;margin-top:4px}
+.success-ig a{color:var(--ig);font-weight:700;text-decoration:none}
+
+/* ======= WHY US ======= */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:600px){.why-grid{grid-template-columns:repeat(4,1fr)}}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 12px;text-align:center}
+.why-ico{font-size:1.8rem;margin-bottom:8px}
+.why-title{font-family:'Orbitron',monospace;font-weight:700;font-size:0.72rem;color:var(--white);margin-bottom:5px}
+.why-desc{font-size:0.75rem;color:#5a6a8a;line-height:1.5}
+
+/* ======= FOOTER ======= */
+footer{border-top:1px solid var(--border);padding:28px 16px;text-align:center}
+.footer-ig{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800;font-size:0.95rem;text-decoration:none;margin-bottom:12px}
+.footer-ig span{-webkit-text-fill-color:initial;font-size:1.1rem}
+.footer-info{color:#3a4a6a;font-size:0.78rem;line-height:1.8}
+.footer-info strong{color:var(--neon);font-family:'Orbitron',monospace}
+
+/* ======= ADMIN FAB ======= */
+.fab{
+  position:fixed;bottom:24px;left:16px;z-index:100;
+  background:linear-gradient(135deg,#ff003c,#ff6600);
+  border:none;border-radius:50px;padding:12px 18px;
+  color:#fff;font-weight:800;font-size:0.72rem;cursor:pointer;
+  display:flex;align-items:center;gap:7px;
+  box-shadow:0 4px 20px rgba(255,0,60,0.4);
+  font-family:'Inter',sans-serif;
+}
+
+/* ======= TOAST ======= */
+.toast{
+  position:fixed;bottom:90px;right:16px;z-index:9999;
+  background:var(--card);border:1px solid rgba(0,245,255,0.25);
+  border-radius:12px;padding:12px 16px;
+  display:flex;align-items:center;gap:10px;
+  transform:translateY(20px);opacity:0;
+  transition:transform 0.3s,opacity 0.3s;
+  max-width:280px;box-shadow:var(--shadow);
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:1.3rem}
+.toast-body{font-size:0.82rem}
+.toast-title{font-weight:700;color:var(--white)}
+.toast-sub{color:#5a6a8a;font-size:0.75rem;margin-top:1px}
+
+/* ======= MISC ======= */
+.no-products{grid-column:1/-1;text-align:center;color:#3a4a6a;padding:60px 20px;font-family:'Orbitron',monospace;font-size:0.85rem}
+
+/* ======= AUTH HEADER BTN ======= */
+.auth-hdr-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:8px;border-radius:10px;transition:background 0.2s;position:relative}
+.auth-hdr-btn:hover{background:rgba(255,255,255,0.07)}
+.auth-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--neon),#0080ff);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.75rem;color:#000;font-family:'Orbitron',monospace;border:2px solid var(--neon)}
+
+/* ======= AUTH SCREEN ======= */
+.auth-screen{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:var(--bg);overflow-y:auto;
+  animation:slideUp 0.3s ease;
+}
+.auth-screen.open{display:block}
+.auth-header{
+  display:flex;align-items:center;gap:12px;
+  padding:0 16px;height:56px;
+  border-bottom:1px solid var(--border);
+  background:rgba(6,9,16,0.96);backdrop-filter:blur(16px);
+  position:sticky;top:0;z-index:10;
+}
+.auth-back{background:none;border:none;cursor:pointer;color:var(--text);font-size:1rem;display:flex;align-items:center;gap:6px;font-weight:600;padding:8px 0}
+.auth-header-title{font-family:'Orbitron',monospace;font-weight:900;font-size:0.95rem;color:var(--white);flex:1}
+.auth-body{padding:28px 20px 60px;max-width:440px;margin:0 auto}
+
+/* Auth Logo */
+.auth-logo-wrap{text-align:center;margin-bottom:32px}
+.auth-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:2rem;color:var(--white)}
+.auth-logo span{color:var(--neon)}
+.auth-tagline{color:#5a6a8a;font-size:0.85rem;margin-top:6px}
+
+/* Auth Tabs */
+.auth-tabs{display:flex;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px;gap:4px;margin-bottom:28px}
+.auth-tab{flex:1;padding:10px;border:none;border-radius:9px;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.2s;background:transparent;color:var(--text);font-family:'Inter',sans-serif}
+.auth-tab.active{background:linear-gradient(135deg,var(--neon),#0080ff);color:#000}
+
+/* Auth Step cards */
+.auth-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px}
+.auth-card-title{font-weight:800;color:var(--white);font-size:1rem;margin-bottom:6px}
+.auth-card-sub{color:#5a6a8a;font-size:0.82rem;margin-bottom:20px;line-height:1.5}
+
+/* Social login buttons */
+.social-btn{
+  width:100%;display:flex;align-items:center;gap:12px;
+  padding:14px 16px;border-radius:12px;border:1.5px solid var(--border);
+  background:var(--bg2);cursor:pointer;margin-bottom:10px;
+  font-weight:700;font-size:0.9rem;color:var(--white);font-family:'Inter',sans-serif;
+  transition:border-color 0.2s,background 0.2s;
+}
+.social-btn:hover{border-color:rgba(255,255,255,0.2);background:var(--card2)}
+.social-btn:active{transform:scale(0.98)}
+.social-icon{font-size:1.3rem;flex-shrink:0;width:24px;text-align:center}
+.social-btn-google{border-color:rgba(66,133,244,0.3)}
+.social-btn-google:hover{border-color:#4285f4;background:rgba(66,133,244,0.07)}
+.social-btn-phone{border-color:rgba(0,229,118,0.3)}
+.social-btn-phone:hover{border-color:var(--green);background:rgba(0,229,118,0.07)}
+
+/* Divider */
+.auth-divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:#3a4a6a;font-size:0.78rem}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Steps */
+.auth-step{display:none}
+.auth-step.active{display:block}
+
+/* Profile avatar picker */
+.avatar-options{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.av-opt{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  border:2px solid var(--border);cursor:pointer;transition:border-color 0.2s,transform 0.15s;
+  background:var(--bg);
+}
+.av-opt.sel,.av-opt:hover{border-color:var(--neon);transform:scale(1.1)}
+
+/* Phone code input */
+.phone-code-row{display:flex;gap:10px}
+.phone-prefix{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-size:0.9rem;width:80px;text-align:center;flex-shrink:0}
+.otp-inputs{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.otp-input{width:44px;height:52px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;color:var(--white);font-size:1.3rem;font-weight:700;text-align:center;font-family:'Orbitron',monospace;outline:none;transition:border-color 0.2s}
+.otp-input:focus{border-color:var(--neon)}
+
+/* CPF input formatting */
+.cpf-hint{font-size:0.72rem;color:#4a5a7a;margin-top:4px}
+
+/* Success profile card */
+.profile-success{text-align:center;padding:20px 0}
+.profile-success-av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--neon),#0080ff);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 12px;border:3px solid rgba(0,245,255,0.3)}
+.profile-success h3{font-family:'Orbitron',monospace;color:var(--neon);font-size:1rem;margin-bottom:4px}
+.profile-success p{color:#5a6a8a;font-size:0.85rem;margin-bottom:6px}
+.profile-nick{font-family:'Orbitron',monospace;color:var(--gold);font-size:0.9rem;font-weight:700}
+
+/* User menu dropdown */
+.user-menu-overlay{display:none;position:fixed;inset:0;z-index:450;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px)}
+.user-menu-overlay.open{display:block}
+.user-menu{
+  position:fixed;top:68px;right:16px;z-index:460;
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:8px;min-width:220px;
+  box-shadow:var(--shadow);
+  animation:menuDrop 0.2s ease;
+}
+@keyframes menuDrop{from{transform:translateY(-10px);opacity:0}to{transform:translateY(0);opacity:1}}
+.user-menu-profile{padding:12px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.user-menu-nick{font-family:'Orbitron',monospace;font-weight:900;font-size:0.85rem;color:var(--neon)}
+.user-menu-name{font-size:0.78rem;color:#5a6a8a;margin-top:2px}
+.menu-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:0.85rem;font-weight:600;color:var(--text);border:none;background:none;width:100%;text-align:left;font-family:'Inter',sans-serif;transition:background 0.2s}
+.menu-item:hover{background:var(--bg2);color:var(--white)}
+.menu-item.danger{color:var(--neon2)}
+.menu-item.danger:hover{background:rgba(255,0,60,0.08)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="goHome()">NEXUS<span>GEAR</span></div>
+  <div class="header-right">
+    <button class="search-btn" onclick="toggleSearch()"><span class="icon">🔍</span></button>
+    <button class="auth-hdr-btn" id="authHdrBtn" onclick="openAuth()">
+      <span class="icon">👤</span>
+    </button>
+    <button class="cart-btn-hdr" onclick="openCart()">
+      <span class="icon">🛒</span>
+      <div class="cart-badge" id="cartBadge">0</div>
+    </button>
+  </div>
+</header>
+
+<!-- SEARCH BAR -->
+<div class="search-bar-wrap" id="searchWrap">
+  <input class="search-input" id="searchInput" placeholder="Buscar produto ou marca..." oninput="onSearch(this.value)" autofocus>
+</div>
+
+<!-- INSTAGRAM BANNER -->
+<div class="ig-banner">
+  <div class="ig-banner-txt">
+    <span>📸</span> Problemas? Fale no Instagram:
+    <strong class="ig-handle">@nexusgear.eletronicos</strong>
+  </div>
+  <a class="ig-btn" href="https://instagram.com/nexusgear.eletronicos" target="_blank">📩 DM</a>
+</div>
+
+<!-- ===== MAIN STORE ===== -->
+<div id="storePage">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🎮 ENTREGA EM TODO BRASIL</div>
+    <h1>Setup Gamer<br><em>de verdade</em></h1>
+    <p>Os melhores produtos gamer e de informática, com entrega rápida direto na sua porta.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('prodSection').scrollIntoView({behavior:'smooth'})">VER PRODUTOS</button>
+      <button class="btn-secondary" onclick="openAdmin()">+ Adicionar produto</button>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item"><div class="trust-icon">⚡</div><div class="trust-val">24h</div><div class="trust-lbl">Despacho</div></div>
+    <div class="trust-item"><div class="trust-icon">🚚</div><div class="trust-val">Grátis</div><div class="trust-lbl">Frete acima R$500</div></div>
+    <div class="trust-item"><div class="trust-icon">🔒</div><div class="trust-val">100%</div><div class="trust-lbl">Compra segura</div></div>
+    <div class="trust-item"><div class="trust-icon">↩️</div><div class="trust-val">7 dias</div><div class="trust-lbl">Troca grátis</div></div>
+    <div class="trust-item"><div class="trust-icon">⭐</div><div class="trust-val" id="statReviews">0</div><div class="trust-lbl">Avaliações</div></div>
+    <div class="trust-item"><div class="trust-icon">📦</div><div class="trust-val" id="statProds">0</div><div class="trust-lbl">Produtos</div></div>
+  </div>
+
+  <!-- FEATURED -->
+  <div id="featuredWrap"></div>
+
+  <!-- CATEGORIES -->
+  <div class="section" style="padding-bottom:0">
+    <div class="cats" id="catsBar">
+      <div class="cat active" onclick="filterCat('all',this)">🕹️ Todos</div>
+      <div class="cat" onclick="filterCat('perifericos',this)">🖱️ Periféricos</div>
+      <div class="cat" onclick="filterCat('hardware',this)">💾 Hardware</div>
+      <div class="cat" onclick="filterCat('gamer',this)">🎮 Gamer</div>
+      <div class="cat" onclick="filterCat('audio',this)">🎧 Áudio</div>
+      <div class="cat" onclick="filterCat('iluminacao',this)">💡 Iluminação</div>
+      <div class="cat" onclick="filterCat('cadeira',this)">🪑 Cadeiras</div>
+      <div class="cat" onclick="filterCat('monitor',this)">🖥️ Monitores</div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="section" id="prodSection">
+    <div class="section-hdr">
+      <div class="section-title">Produtos</div>
+      <span class="see-all" onclick="openAdmin()">+ Adicionar</span>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+
+  <!-- WHY US -->
+  <div class="section">
+    <div class="section-hdr"><div class="section-title">Por que comprar aqui?</div></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-ico">🚚</div><div class="why-title">Entrega Rápida</div><div class="why-desc">Despacho em 24h. Rastreamento pelo correio.</div></div>
+      <div class="why-card"><div class="why-ico">🔒</div><div class="why-title">100% Seguro</div><div class="why-desc">Pix, cartão 12x ou boleto. Dados protegidos.</div></div>
+      <div class="why-card"><div class="why-ico">🛡️</div><div class="why-title">12 meses</div><div class="why-desc">Garantia total + suporte técnico incluso.</div></div>
+      <div class="why-card"><div class="why-ico">📸</div><div class="why-title">Suporte IG</div><div class="why-desc">DM no <a href="https://instagram.com/nexusgear.eletronicos" target="_blank" style="color:var(--ig);font-weight:700;text-decoration:none">@nexusgear.eletronicos</a> e respondemos na hora!</div></div>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="section" id="reviewsSection">
+    <div class="section-hdr">
+      <div class="section-title">Avaliações</div>
+      <span class="see-all" onclick="openReviewModal(null)">+ Avaliar</span>
+    </div>
+    <div class="reviews-wrap" id="reviewsList"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <a class="footer-ig" href="https://instagram.com/nexusgear.eletronicos" target="_blank"><span>📸</span> @nexusgear.eletronicos</a>
+    <div class="footer-info">
+      <strong>NEXUS GEAR</strong> — Sua loja gamer 🎮<br>
+      Entregamos para todo o Brasil<br>
+      CNPJ: 00.000.000/0001-00 · contato@nexusgear.com.br<br>
+      Reclamações: DM no Instagram <a href="https://instagram.com/nexusgear.eletronicos" target="_blank" style="color:var(--ig);font-weight:700;text-decoration:none">@nexusgear.eletronicos</a>
+    </div>
+  </footer>
+
+</div><!-- end storePage -->
+
+<!-- ===== PRODUCT PAGE ===== -->
+<div class="product-page" id="productPage">
+  <div class="pp-header">
+    <button class="pp-back" onclick="closePP()">← Voltar</button>
+    <div class="pp-title" id="ppTitle"></div>
+    <button class="cart-btn-hdr" onclick="openCart()"><span class="icon">🛒</span><div class="cart-badge" id="cartBadge2">0</div></button>
+  </div>
+
+  <!-- Gallery -->
+  <div class="pp-gallery" id="ppGallery">
+    <div class="pp-main-img" id="ppMainImg"></div>
+    <div class="pp-thumbs" id="ppThumbs"></div>
+  </div>
+
+  <!-- Body -->
+  <div class="pp-body" id="ppBody"></div>
+
+  <!-- Reviews in PP -->
+  <div class="pp-reviews-section" id="ppReviews"></div>
+
+  <!-- Sticky buy -->
+  <div class="pp-buy-bar" id="ppBuyBar"></div>
+</div>
+
+<!-- ===== ADMIN SHEET ===== -->
+<div class="overlay" id="adminOverlay" onclick="closeSheetOutside(event,'adminOverlay')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2>⚙️ <span>Novo</span> Produto</h2>
+    <div class="sheet-sub">Preencha e publique na loja instantaneamente.</div>
+
+    <div class="form-group"><label class="form-label">Nome *</label><input class="form-input" id="pName" placeholder="Ex: Mouse Gamer Pro 16000 DPI"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Marca</label><input class="form-input" id="pBrand" placeholder="Logitech..."></div>
+      <div class="form-group">
+        <label class="form-label">Categoria *</label>
+        <select class="form-select" id="pCategory">
+          <option value="perifericos">Periféricos</option><option value="hardware">Hardware</option>
+          <option value="gamer">Gamer</option><option value="audio">Áudio</option>
+          <option value="iluminacao">Iluminação</option><option value="cadeira">Cadeiras</option>
+          <option value="monitor">Monitores</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Preço (R$) *</label><input class="form-input" id="pPrice" type="number" placeholder="299.99"></div>
+      <div class="form-group"><label class="form-label">Preço antigo (R$)</label><input class="form-input" id="pOldPrice" type="number" placeholder="399.99"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Descrição</label><textarea class="form-textarea" id="pDesc" placeholder="Características, especificações..."></textarea></div>
+
+    <div class="form-group">
+      <label class="form-label">📷 Fotos do Produto (pode adicionar várias)</label>
+      <div class="photo-upload-area" id="adminPhotoArea">
+        <input type="file" accept="image/*" multiple id="pPhotos" onchange="handleAdminPhotos(this)">
+        <div class="pu-icon">🖼️</div>
+        <div class="pu-txt">Toque para selecionar fotos (pode escolher várias)</div>
+      </div>
+      <div class="thumbs-preview" id="adminThumbsPreview"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Emoji (se não tiver foto)</label>
+      <div class="emoji-row" id="emojiRow">
+        <span class="eopt sel" onclick="selEmoji(this,'🖱️')">🖱️</span>
+        <span class="eopt" onclick="selEmoji(this,'⌨️')">⌨️</span>
+        <span class="eopt" onclick="selEmoji(this,'🖥️')">🖥️</span>
+        <span class="eopt" onclick="selEmoji(this,'🎧')">🎧</span>
+        <span class="eopt" onclick="selEmoji(this,'🎮')">🎮</span>
+        <span class="eopt" onclick="selEmoji(this,'💾')">💾</span>
+        <span class="eopt" onclick="selEmoji(this,'🔋')">🔋</span>
+        <span class="eopt" onclick="selEmoji(this,'💡')">💡</span>
+        <span class="eopt" onclick="selEmoji(this,'🪑')">🪑</span>
+        <span class="eopt" onclick="selEmoji(this,'📡')">📡</span>
+        <span class="eopt" onclick="selEmoji(this,'🔌')">🔌</span>
+        <span class="eopt" onclick="selEmoji(this,'📱')">📱</span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Badge</label>
+        <select class="form-select" id="pBadge"><option value="">Nenhum</option><option value="new">NOVO</option><option value="sale">OFERTA</option><option value="hot">HOT</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Nota inicial (1-5)</label><input class="form-input" id="pRating" type="number" min="1" max="5" value="5"></div>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn-sheet-cancel" onclick="closeSheet('adminOverlay')">Cancelar</button>
+      <button class="btn-sheet-save" onclick="saveProduct()">✓ PUBLICAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REVIEW SHEET ===== -->
+<div class="overlay" id="reviewOverlay" onclick="closeSheetOutside(event,'reviewOverlay')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2>⭐ <span>Avaliar</span></h2>
+    <div class="sheet-sub">Conte sua experiência para outros gamers!</div>
+
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Seu Nome *</label><input class="form-input" id="rName" placeholder="João Silva"></div>
+      <div class="form-group"><label class="form-label">Produto</label><select class="form-select" id="rProduct"></select></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nota *</label>
+      <div class="star-row">
+        <span class="spick" onclick="pickStar(1)">★</span>
+        <span class="spick" onclick="pickStar(2)">★</span>
+        <span class="spick" onclick="pickStar(3)">★</span>
+        <span class="spick" onclick="pickStar(4)">★</span>
+        <span class="spick" onclick="pickStar(5)">★</span>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Avaliação / Crítica *</label><textarea class="form-textarea" id="rText" placeholder="Qualidade, entrega, custo-benefício..."></textarea></div>
+    <div class="ig-warn">⚠️ <strong>Problema com seu pedido?</strong> Para resolução mais rápida, mande DM no Instagram <a href="https://instagram.com/nexusgear.eletronicos" target="_blank">@nexusgear.eletronicos</a> 📩</div>
+
+    <div class="sheet-actions">
+      <button class="btn-sheet-cancel" onclick="closeSheet('reviewOverlay')">Cancelar</button>
+      <button class="btn-sheet-save-gold" onclick="saveReview()">⭐ PUBLICAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CART SHEET ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+  <div class="cart-sheet">
+    <div class="cart-sheet-hdr">
+      <h3>🛒 Carrinho</h3>
+      <button class="close-x" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items-wrap" id="cartItemsWrap">
+      <div class="empty-cart" id="emptyCart">
+        <div class="empty-cart-ico">🛒</div>
+        <p>Carrinho vazio</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span class="cart-total-lbl">Total</span>
+        <span class="cart-total-val" id="cartTotal">R$ 0,00</span>
+      </div>
+      <button class="checkout-btn" onclick="openCheckout()">FINALIZAR PEDIDO →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHECKOUT SHEET ===== -->
+<div class="overlay" id="checkoutOverlay" onclick="closeSheetOutside(event,'checkoutOverlay')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div id="checkoutForm">
+      <h2>📦 <span>Finalizar</span> Pedido</h2>
+      <div class="sheet-sub">Preencha para entrega na sua casa</div>
+      <div class="form-group"><label class="form-label">Nome Completo *</label><input class="form-input" id="cName" placeholder="Seu nome"></div>
+      <div class="form-group"><label class="form-label">E-mail *</label><input class="form-input" id="cEmail" type="email" placeholder="seu@email.com"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">CPF</label><input class="form-input" id="cCpf" placeholder="000.000.000-00"></div>
+        <div class="form-group"><label class="form-label">Telefone</label><input class="form-input" id="cPhone" placeholder="(11) 99999-9999"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">CEP *</label><input class="form-input" id="cCep" placeholder="00000-000"></div>
+        <div class="form-group"><label class="form-label">Número</label><input class="form-input" id="cNum" placeholder="123"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Endereço *</label><input class="form-input" id="cAddress" placeholder="Rua, Bairro, Cidade - UF"></div>
+      <div class="form-group">
+        <label class="form-label">Pagamento *</label>
+        <select class="form-select" id="cPayment">
+          <option value="pix">💰 Pix — 5% de desconto</option>
+          <option value="cartao">💳 Cartão de Crédito — 12x sem juros</option>
+          <option value="boleto">📄 Boleto Bancário</option>
+        </select>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn-sheet-cancel" onclick="closeSheet('checkoutOverlay')">Voltar</button>
+        <button class="btn-sheet-save" onclick="finishOrder()">🚀 CONFIRMAR</button>
+      </div>
+    </div>
+    <div class="success-box" id="successBox">
+      <div class="success-ico">✅</div>
+      <h3>Pedido Confirmado!</h3>
+      <p>Recebemos seu pedido! Um e-mail com rastreamento chega em breve.<br>Entrega em até <strong>7 dias úteis</strong>.</p>
+      <div class="success-ig">Problema? <a href="https://instagram.com/nexusgear.eletronicos" target="_blank">@nexusgear.eletronicos</a> no Instagram 📩</div>
+      <button class="btn-primary" style="margin-top:12px" onclick="closeSheet('checkoutOverlay');clearCart()">CONTINUAR COMPRANDO</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AUTH SCREEN ===== -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-header">
+    <button class="auth-back" onclick="closeAuth()">← Voltar</button>
+    <div class="auth-header-title" id="authHeaderTitle">Entrar</div>
+  </div>
+  <div class="auth-body">
+
+    <!-- Logo -->
+    <div class="auth-logo-wrap">
+      <div class="auth-logo">NEXUS<span>GEAR</span></div>
+      <div class="auth-tagline">Sua loja gamer favorita 🎮</div>
+    </div>
+
+    <!-- Tabs: Login / Cadastro -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Entrar</button>
+      <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Criar Conta</button>
+    </div>
+
+    <!-- ===== LOGIN FLOW ===== -->
+    <div class="auth-step active" id="stepLogin">
+      <div class="auth-card">
+        <div class="auth-card-title">Bem-vindo de volta! 👋</div>
+        <div class="auth-card-sub">Escolha como quer entrar na sua conta.</div>
+
+        <!-- Google -->
+        <button class="social-btn social-btn-google" onclick="loginWithGoogle()">
+          <span class="social-icon">🔵</span>
+          <span>Continuar com Google</span>
+        </button>
+
+        <!-- Phone -->
+        <button class="social-btn social-btn-phone" onclick="switchAuthTab('register');showStep('stepPhone')">
+          <span class="social-icon">📱</span>
+          <span>Continuar com Telefone</span>
+        </button>
+
+        <div class="auth-divider">ou entre com e-mail</div>
+
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input class="form-input" id="loginEmail" type="email" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Senha</label>
+          <input class="form-input" id="loginPass" type="password" placeholder="••••••••">
+        </div>
+        <button class="btn-sheet-save" style="width:100%;padding:15px;border-radius:12px;font-size:0.95rem" onclick="loginWithEmail()">
+          Entrar →
+        </button>
+        <div style="text-align:center;margin-top:14px;font-size:0.82rem;color:#4a5a7a">
+          Não tem conta? <span style="color:var(--neon);cursor:pointer;font-weight:700" onclick="switchAuthTab('register')">Criar agora</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== REGISTER FLOW ===== -->
+    <div class="auth-step" id="stepRegister">
+      <div class="auth-card">
+        <div class="auth-card-title">Criar sua conta 🚀</div>
+        <div class="auth-card-sub">Escolha como quer se cadastrar.</div>
+
+        <button class="social-btn social-btn-google" onclick="registerWithGoogle()">
+          <span class="social-icon">🔵</span>
+          <span>Cadastrar com Google</span>
+        </button>
+        <button class="social-btn social-btn-phone" onclick="showStep('stepPhone')">
+          <span class="social-icon">📱</span>
+          <span>Cadastrar com Telefone</span>
+        </button>
+        <div class="auth-divider">ou com e-mail</div>
+        <button class="btn-secondary" style="width:100%;padding:14px;border-radius:12px;font-size:0.9rem" onclick="showStep('stepEmail')">
+          📧 Cadastrar com E-mail
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== STEP: PHONE ===== -->
+    <div class="auth-step" id="stepPhone">
+      <div class="auth-card">
+        <div class="auth-card-title">📱 Seu telefone</div>
+        <div class="auth-card-sub">Vamos enviar um código de verificação por SMS.</div>
+        <div class="form-group">
+          <label class="form-label">Número de telefone</label>
+          <div class="phone-code-row">
+            <div class="phone-prefix">🇧🇷 +55</div>
+            <input class="form-input" id="phoneNumber" type="tel" placeholder="(11) 99999-9999" style="flex:1" oninput="fmtPhone(this)">
+          </div>
+        </div>
+        <button class="btn-sheet-save" style="width:100%;padding:15px;border-radius:12px;font-size:0.95rem;margin-top:8px" onclick="sendPhoneCode()">
+          Enviar código →
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== STEP: OTP ===== -->
+    <div class="auth-step" id="stepOTP">
+      <div class="auth-card">
+        <div class="auth-card-title">🔐 Código enviado!</div>
+        <div class="auth-card-sub" id="otpSubtitle">Digite o código de 6 dígitos enviado para seu telefone.</div>
+        <div class="otp-inputs">
+          <input class="otp-input" maxlength="1" oninput="otpNext(this,0)" id="otp0">
+          <input class="otp-input" maxlength="1" oninput="otpNext(this,1)" id="otp1">
+          <input class="otp-input" maxlength="1" oninput="otpNext(this,2)" id="otp2">
+          <input class="otp-input" maxlength="1" oninput="otpNext(this,3)" id="otp3">
+          <input class="otp-input" maxlength="1" oninput="otpNext(this,4)" id="otp4">
+          <input class="otp-input" maxlength="1" oninput="otpNext(this,5)" id="otp5">
+        </div>
+        <button class="btn-sheet-save" style="width:100%;padding:15px;border-radius:12px;font-size:0.95rem;margin-top:16px" onclick="verifyOTP()">
+          Verificar →
+        </button>
+        <div style="text-align:center;margin-top:12px;font-size:0.8rem;color:#4a5a7a">
+          Não recebeu? <span style="color:var(--neon);cursor:pointer;font-weight:700" onclick="resendCode()">Reenviar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== STEP: EMAIL ===== -->
+    <div class="auth-step" id="stepEmail">
+      <div class="auth-card">
+        <div class="auth-card-title">📧 Cadastrar com E-mail</div>
+        <div class="auth-card-sub">Crie sua senha de acesso.</div>
+        <div class="form-group">
+          <label class="form-label">E-mail *</label>
+          <input class="form-input" id="regEmail" type="email" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Senha *</label>
+          <input class="form-input" id="regPass" type="password" placeholder="Mínimo 6 caracteres">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirmar Senha *</label>
+          <input class="form-input" id="regPass2" type="password" placeholder="Repita a senha">
+        </div>
+        <button class="btn-sheet-save" style="width:100%;padding:15px;border-radius:12px;font-size:0.95rem;margin-top:4px" onclick="emailNext()">
+          Continuar →
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== STEP: PROFILE (nome, nick, cpf) ===== -->
+    <div class="auth-step" id="stepProfile">
+      <div class="auth-card">
+        <div class="auth-card-title">👤 Seus dados</div>
+        <div class="auth-card-sub">Preencha para finalizar seu cadastro. Seus dados ficam seguros.</div>
+
+        <div class="form-group">
+          <label class="form-label">Nome Completo *</label>
+          <input class="form-input" id="regName" placeholder="João da Silva">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nickname / Apelido *</label>
+          <input class="form-input" id="regNick" placeholder="Ex: X_Gamer777" oninput="this.value=this.value.replace(/\s/g,'')">
+          <div class="cpf-hint">Sem espaços. Será exibido nas avaliações.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">CPF *</label>
+          <input class="form-input" id="regCpf" placeholder="000.000.000-00" oninput="fmtCpf(this)" maxlength="14">
+          <div class="cpf-hint">🔒 Usado somente para identificação. Nunca compartilhado.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Avatar</label>
+          <div class="avatar-options" id="avatarOptions">
+            <div class="av-opt sel" onclick="selAvatar(this,'🎮')">🎮</div>
+            <div class="av-opt" onclick="selAvatar(this,'🕹️')">🕹️</div>
+            <div class="av-opt" onclick="selAvatar(this,'👾')">👾</div>
+            <div class="av-opt" onclick="selAvatar(this,'🤖')">🤖</div>
+            <div class="av-opt" onclick="selAvatar(this,'🐲')">🐲</div>
+            <div class="av-opt" onclick="selAvatar(this,'⚡')">⚡</div>
+            <div class="av-opt" onclick="selAvatar(this,'🔥')">🔥</div>
+            <div class="av-opt" onclick="selAvatar(this,'💀')">💀</div>
+            <div class="av-opt" onclick="selAvatar(this,'🦅')">🦅</div>
+          </div>
+        </div>
+
+        <button class="btn-sheet-save" style="width:100%;padding:15px;border-radius:12px;font-size:0.95rem;margin-top:8px" onclick="finishRegister()">
+          ✓ Criar Minha Conta
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== STEP: SUCCESS ===== -->
+    <div class="auth-step" id="stepSuccess">
+      <div class="auth-card">
+        <div class="profile-success">
+          <div class="profile-success-av" id="successAv">🎮</div>
+          <h3 id="successNick">@gamer</h3>
+          <p id="successName">Bem-vindo ao NEXUS GEAR!</p>
+          <div class="profile-nick" id="successWelcome"></div>
+        </div>
+        <button class="btn-sheet-save" style="width:100%;padding:15px;border-radius:12px;font-size:0.95rem;margin-top:8px" onclick="closeAuth()">
+          🎮 Começar a Comprar!
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- USER MENU -->
+<div class="user-menu-overlay" id="userMenuOverlay" onclick="closeUserMenu()"></div>
+<div class="user-menu" id="userMenu" style="display:none">
+  <div class="user-menu-profile">
+    <div class="user-menu-nick" id="menuNick">@gamer</div>
+    <div class="user-menu-name" id="menuName">Usuário</div>
+  </div>
+  <button class="menu-item" onclick="closeUserMenu();document.getElementById('prodSection').scrollIntoView({behavior:'smooth'})">🛒 Comprar</button>
+  <button class="menu-item" onclick="closeUserMenu();openCart()">📦 Meu Carrinho</button>
+  <button class="menu-item" onclick="closeUserMenu();openReviewModal(null)">⭐ Avaliar Produto</button>
+  <button class="menu-item danger" onclick="logout()">🚪 Sair da Conta</button>
+</div>
+
+<!-- FAB -->
+<button class="fab" onclick="openAdmin()">⚙️ ADMIN</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toastIcon"></div>
+  <div class="toast-body"><div class="toast-title" id="toastTitle"></div><div class="toast-sub" id="toastSub"></div></div>
+</div>
+
+<script>
+// =========== DATA ===========
+let products = [
+  {id:1,name:'Mouse Gamer Óptico 16000 DPI',brand:'Logitech',category:'perifericos',price:289.90,oldPrice:399.90,emoji:'🖱️',photos:[],badge:'sale',rating:5,baseReviews:412,desc:'Mouse com sensor óptico de alta precisão, 7 botões programáveis e iluminação RGB. Conectividade USB com cabo trançado de 2m.'},
+  {id:2,name:'Teclado Mecânico RGB Compact',brand:'Corsair',category:'perifericos',price:449.90,oldPrice:null,emoji:'⌨️',photos:[],badge:'hot',rating:5,baseReviews:238,desc:'Switches mecânicos Blue, retroiluminação RGB por tecla, design compacto TKL. Anti-ghosting total.'},
+  {id:3,name:'Headset 7.1 Surround Pro',brand:'HyperX',category:'audio',price:379.90,oldPrice:499.90,emoji:'🎧',photos:[],badge:'sale',rating:4,baseReviews:185,desc:'Som surround 7.1 virtual, microfone com cancelamento de ruído, almofadas de couro espumado.'},
+  {id:4,name:'Monitor 144Hz 1ms IPS 27"',brand:'LG',category:'monitor',price:1299.90,oldPrice:1599.90,emoji:'🖥️',photos:[],badge:'new',rating:5,baseReviews:97,desc:'Painel IPS Full HD, 144Hz, 1ms GTG, FreeSync Premium e G-Sync compatível. DisplayHDR 400.'},
+  {id:5,name:'Controle PS5 DualSense',brand:'Sony',category:'gamer',price:449.90,oldPrice:null,emoji:'🎮',photos:[],badge:'',rating:5,baseReviews:534,desc:'Gatilhos adaptativos e feedback háptico para imersão total. Bateria recarregável USB-C.'},
+  {id:6,name:'SSD NVMe M.2 1TB',brand:'Samsung',category:'hardware',price:519.90,oldPrice:699.90,emoji:'💾',photos:[],badge:'sale',rating:5,baseReviews:321,desc:'Leitura de 7000MB/s, escrita de 6900MB/s. Interface PCIe 4.0, DRAM inclusa.'},
+  {id:7,name:'Cadeira Gamer RGB Pro',brand:'DXRacer',category:'cadeira',price:1899.90,oldPrice:2299.90,emoji:'🪑',photos:[],badge:'hot',rating:4,baseReviews:76,desc:'Suporte lombar ajustável, apoio de cabeça, braços 4D. Estrutura metálica, peso máx 120kg.'},
+  {id:8,name:'Fita LED RGB 5m USB',brand:'Govee',category:'iluminacao',price:129.90,oldPrice:179.90,emoji:'💡',photos:[],badge:'new',rating:4,baseReviews:203,desc:'Controle via app, 16 milhões de cores, sincronização com música. Compatível com Alexa e Google Home.'},
+];
+
+let reviews = [
+  {id:1,name:'Carlos M.',productId:1,stars:5,text:'Mouse incrível! Chegou em 3 dias, embalagem perfeita. O sensor é muito preciso, melhorou demais meu gameplay.',date:'12/04/2026'},
+  {id:2,name:'Ana R.',productId:3,stars:4,text:'Headset com ótimo som surround. O microfone cancela muito bem o ruído. O cabo poderia ser um pouco mais longo.',date:'08/04/2026'},
+  {id:3,name:'Felipe S.',productId:6,stars:5,text:'SSD absurdamente rápido. Boot em menos de 5 segundos. Vale cada centavo. Recomendo muito a todos!',date:'01/04/2026'},
+];
+
+let cart = [];
+let selectedEmoji = '🖱️';
+let adminPhotos = []; // array of base64
+let selectedReviewStars = 0;
+let nextId = products.length + 1;
+let nextRevId = reviews.length + 1;
+let activeCat = 'all';
+let searchTerm = '';
+let currentPP = null; // current product page product
+let ppPhotoIdx = 0;
+
+// =========== SEARCH ===========
+function toggleSearch() {
+  const w = document.getElementById('searchWrap');
+  w.classList.toggle('open');
+  if (w.classList.contains('open')) document.getElementById('searchInput').focus();
+  else { searchTerm=''; document.getElementById('searchInput').value=''; renderProducts(); }
+}
+function onSearch(v) { searchTerm=v.toLowerCase(); renderProducts(); }
+
+// =========== DISC CALC ===========
+function discPct(price, oldPrice) {
+  if (!oldPrice || oldPrice <= price) return 0;
+  return Math.round((1 - price/oldPrice)*100);
+}
+function saving(price, oldPrice) {
+  if (!oldPrice || oldPrice <= price) return 0;
+  return (oldPrice - price).toFixed(2).replace('.',',');
+}
+function fmt(v) { return v.toFixed(2).replace('.',','); }
+function stars(n, total=5) {
+  return `<span class="s-lit">${'★'.repeat(n)}</span><span class="s-dim">${'★'.repeat(total-n)}</span>`;
+}
+function avgStars(p) {
+  const pr = reviews.filter(r => r.productId === p.id);
+  if (!pr.length) return p.rating;
+  return Math.round((pr.reduce((s,r) => s+r.stars,0) + p.rating*p.baseReviews) / (pr.length + p.baseReviews));
+}
+function totalRevs(p) { return p.baseReviews + reviews.filter(r => r.productId===p.id).length; }
+function mainPhoto(p) { return p.photos && p.photos.length ? p.photos[0] : null; }
+
+// =========== RENDER STORE ===========
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  document.getElementById('statProds').textContent = products.length;
+  document.getElementById('statReviews').textContent = reviews.length;
+  let filtered = products.slice();
+  if (activeCat !== 'all') filtered = filtered.filter(p => p.category === activeCat);
+  if (searchTerm) filtered = filtered.filter(p =>
+    p.name.toLowerCase().includes(searchTerm) || (p.brand||'').toLowerCase().includes(searchTerm)
+  );
+
+  if (!filtered.length) { grid.innerHTML = `<div class="no-products">Nenhum produto encontrado 🔍</div>`; renderFeatured([]); return; }
+
+  grid.innerHTML = filtered.map(p => {
+    const disc = discPct(p.price, p.oldPrice);
+    const photo = mainPhoto(p);
+    const imgContent = photo ? `<img src="${photo}" alt="${p.name}">` : p.emoji;
+    const av = avgStars(p), tr = totalRevs(p);
+    return `
+    <div class="pcard" onclick="openPP(${p.id})">
+      <div class="pcard-img">
+        ${imgContent}
+        ${disc > 0 ? `<div class="disc-badge">-${disc}%</div>` : ''}
+        ${p.badge ? `<div class="label-badge badge-${p.badge}">${p.badge==='new'?'NOVO':p.badge==='sale'?'OFERTA':'HOT'}</div>` : ''}
+      </div>
+      <div class="pcard-body">
+        ${p.brand ? `<div class="pcard-brand">${p.brand}</div>` : ''}
+        <div class="pcard-name">${p.name}</div>
+        <div class="pcard-stars">${stars(av)}<span class="rev">(${tr})</span></div>
+        <div class="pcard-price">
+          ${p.oldPrice ? `<span class="pcard-old">De R$ ${fmt(p.oldPrice)}</span>` : ''}
+          <span class="pcard-curr">R$ ${fmt(p.price)}</span>
+          ${disc > 0 ? `<span class="pcard-saving">Economize R$ ${saving(p.price,p.oldPrice)}</span>` : ''}
+          <span class="pcard-installment">ou 12x de R$ ${fmt(p.price/12)}</span>
+        </div>
+      </div>
+      <div class="pcard-actions">
+        <button class="btn-cart" onclick="event.stopPropagation();addToCart(${p.id})">🛒 Comprar</button>
+        <button class="btn-review" onclick="event.stopPropagation();openReviewModal(${p.id})">⭐</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  renderFeatured(filtered);
+  renderReviewsList();
+}
+
+function renderFeatured(filtered) {
+  const wrap = document.getElementById('featuredWrap');
+  if (!filtered.length) { wrap.innerHTML=''; return; }
+  const f = [...filtered].filter(p => p.oldPrice && p.oldPrice > p.price).sort((a,b) => discPct(b.price,b.oldPrice)-discPct(a.price,a.oldPrice))[0]
+    || [...filtered].sort((a,b) => b.price-a.price)[0];
+  const disc = discPct(f.price, f.oldPrice);
+  wrap.innerHTML = `
+  <div class="featured" onclick="openPP(${f.id})" style="cursor:pointer">
+    <div class="featured-tag">⭐ DESTAQUE — ${disc > 0 ? `${disc}% OFF` : 'Produto top'}</div>
+    <div class="featured-name">${f.name}</div>
+    <div class="featured-price-row">
+      <div class="featured-price">R$ ${fmt(f.price)}</div>
+      ${f.oldPrice ? `<span class="featured-old">R$ ${fmt(f.oldPrice)}</span><span class="featured-saving">-R$ ${saving(f.price,f.oldPrice)}</span>` : ''}
+    </div>
+    <div style="font-size:0.8rem;color:#5a6a8a;margin-bottom:12px">ou 12x de R$ ${fmt(f.price/12)} sem juros</div>
+    <div class="featured-actions">
+      <button class="btn-primary" onclick="event.stopPropagation();addToCart(${f.id})">🛒 Adicionar ao carrinho</button>
+      <button class="btn-secondary" onclick="event.stopPropagation();openPP(${f.id})">Ver detalhes</button>
+    </div>
+  </div>`;
+}
+
+function filterCat(cat, el) {
+  activeCat = cat;
+  document.querySelectorAll('.cat').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderProducts();
+}
+
+// =========== PRODUCT PAGE ===========
+function openPP(id) {
+  const p = products.find(x => x.id===id);
+  if (!p) return;
+  currentPP = p;
+  ppPhotoIdx = 0;
+  document.getElementById('ppTitle').textContent = p.name;
+  renderPPGallery(p);
+  renderPPBody(p);
+  renderPPReviews(p);
+  document.getElementById('productPage').classList.add('open');
+  document.getElementById('productPage').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closePP() {
+  document.getElementById('productPage').classList.remove('open');
+  document.body.style.overflow = '';
+  currentPP = null;
+}
+
+function goHome() {
+  closePP();
+}
+
+function renderPPGallery(p) {
+  const allPhotos = p.photos||[];
+  // Main image
+  const mainDiv = document.getElementById('ppMainImg');
+  if (allPhotos.length > 0) {
+    mainDiv.innerHTML = `<img src="${allPhotos[ppPhotoIdx]}" alt="${p.name}" style="width:100%;height:280px;object-fit:contain">`;
+  } else {
+    mainDiv.innerHTML = `<div style="font-size:7rem;height:280px;display:flex;align-items:center;justify-content:center">${p.emoji}</div>`;
+  }
+
+  // Thumbs
+  const thumbsDiv = document.getElementById('ppThumbs');
+  thumbsDiv.innerHTML = allPhotos.map((ph,i) => `
+    <div class="pp-thumb ${i===ppPhotoIdx?'active':''}" onclick="ppSelectPhoto(${p.id},${i})">
+      <img src="${ph}" alt="">
+    </div>
+  `).join('') + `
+    <div class="pp-add-photo" title="Adicionar foto">
+      <input type="file" accept="image/*" multiple onchange="ppAddPhotos(this,${p.id})">
+      ＋
+    </div>
+  `;
+}
+
+function ppSelectPhoto(pid, idx) {
+  const p = products.find(x => x.id===pid);
+  if (!p) return;
+  ppPhotoIdx = idx;
+  renderPPGallery(p);
+}
+
+function ppAddPhotos(input, pid) {
+  const p = products.find(x => x.id===pid);
+  if (!p) return;
+  const files = Array.from(input.files);
+  let done = 0;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      p.photos.push(e.target.result);
+      done++;
+      if (done === files.length) {
+        ppPhotoIdx = p.photos.length - 1;
+        renderPPGallery(p);
+        renderProducts();
+        showToast('📷','Foto adicionada!','Aparece na galeria do produto');
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderPPBody(p) {
+  const disc = discPct(p.price, p.oldPrice);
+  const av = avgStars(p), tr = totalRevs(p);
+  let discBlock = '';
+  if (disc > 0) {
+    discBlock = `
+    <div class="pp-discount-block">
+      <div class="pp-discount-pct">-${disc}%</div>
+      <div class="pp-discount-info">
+        <div class="pp-discount-saving">💚 Você economiza R$ ${saving(p.price,p.oldPrice)}</div>
+        <div class="pp-discount-limited">⏰ Oferta por tempo limitado</div>
+      </div>
+    </div>`;
+  }
+  document.getElementById('ppBody').innerHTML = `
+    ${discBlock}
+    ${p.brand ? `<div class="pp-brand">${p.brand}</div>` : ''}
+    <div class="pp-name">${p.name}</div>
+    <div class="pp-stars">${stars(av)}<span class="rev-count">${tr} avaliações</span></div>
+
+    <div class="pp-price-box">
+      ${p.oldPrice ? `<div class="pp-old">De R$ ${fmt(p.oldPrice)}</div>` : ''}
+      <div class="pp-curr">R$ ${fmt(p.price)}</div>
+      <div class="pp-installment">ou 12x de R$ ${fmt(p.price/12)} sem juros</div>
+      <div class="pp-pix">💰 No Pix: R$ ${fmt(p.price*0.95)} (5% OFF)</div>
+    </div>
+
+    <div class="trust-badges">
+      <div class="trust-badge"><div class="trust-badge-icon">🚚</div><div class="trust-badge-txt"><strong>Entrega rápida</strong>Despacho em 24h</div></div>
+      <div class="trust-badge"><div class="trust-badge-icon">🔒</div><div class="trust-badge-txt"><strong>100% Seguro</strong>Compra protegida</div></div>
+      <div class="trust-badge"><div class="trust-badge-icon">🛡️</div><div class="trust-badge-txt"><strong>12 meses</strong>Garantia total</div></div>
+      <div class="trust-badge"><div class="trust-badge-icon">↩️</div><div class="trust-badge-txt"><strong>7 dias</strong>Troca grátis</div></div>
+    </div>
+
+    ${p.desc ? `<div class="pp-desc">${p.desc}</div>` : ''}
+  `;
+
+  // Sticky buy bar
+  document.getElementById('ppBuyBar').innerHTML = `
+    <div class="pp-buy-price">
+      ${p.oldPrice ? `<div class="pp-buy-price-old">R$ ${fmt(p.oldPrice)}</div>` : ''}
+      <div class="pp-buy-price-curr">R$ ${fmt(p.price)}</div>
+    </div>
+    <button class="pp-buy-btn" onclick="addToCart(${p.id});showToast('🛒','Adicionado!','${p.name.slice(0,30)}')">🛒 Adicionar ao Carrinho</button>
+    <button class="pp-review-btn" onclick="openReviewModal(${p.id})">⭐</button>
+  `;
+}
+
+function renderPPReviews(p) {
+  const pRevs = reviews.filter(r => r.productId===p.id);
+  const sec = document.getElementById('ppReviews');
+  sec.innerHTML = `
+    <div class="pp-reviews-section" style="padding:0 16px 100px">
+      <div class="pp-reviews-hdr" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="pp-reviews-hdr-title">Avaliações (${pRevs.length})</div>
+        <span class="see-all" onclick="openReviewModal(${p.id})">+ Avaliar</span>
+      </div>
+      <div class="reviews-wrap">
+        ${pRevs.length === 0
+          ? `<div style="color:#3a4a6a;font-size:0.82rem;text-align:center;padding:20px">Seja o primeiro a avaliar este produto! ⭐</div>`
+          : [...pRevs].reverse().map(r => reviewCard(r)).join('')
+        }
+      </div>
+    </div>
+  `;
+}
+
+// =========== REVIEWS ===========
+function reviewCard(r) {
+  const prod = products.find(p => p.id===r.productId);
+  const initials = r.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  return `
+  <div class="rcard">
+    <div class="rcard-hdr">
+      <div class="rcard-author">
+        <div class="rcard-av">${initials}</div>
+        <div><div class="rcard-name">${r.name}</div>${prod?`<div class="rcard-prod">📦 ${prod.name}</div>`:''}</div>
+      </div>
+      <div class="rcard-meta">
+        <div class="rcard-stars">${'★'.repeat(r.stars)}<span style="color:#2a3a5a">${'★'.repeat(5-r.stars)}</span></div>
+        <div class="rcard-date">${r.date}</div>
+      </div>
+    </div>
+    <div class="rcard-text">${r.text}</div>
+    <div class="rcard-ig">📩 Problema? <a href="https://instagram.com/nexusgear.eletronicos" target="_blank">@nexusgear.eletronicos</a></div>
+  </div>`;
+}
+
+function renderReviewsList() {
+  const list = document.getElementById('reviewsList');
+  document.getElementById('statReviews').textContent = reviews.length;
+  if (!reviews.length) {
+    list.innerHTML = `<div style="color:#3a4a6a;font-size:0.82rem;text-align:center;padding:24px;font-family:'Orbitron',monospace">Seja o primeiro a avaliar! ⭐</div>`;
+    return;
+  }
+  list.innerHTML = [...reviews].reverse().map(r => reviewCard(r)).join('');
+}
+
+function openReviewModal(productId) {
+  const sel = document.getElementById('rProduct');
+  sel.innerHTML = products.map(p => `<option value="${p.id}" ${p.id===productId?'selected':''}>${p.name}</option>`).join('');
+  selectedReviewStars = 0;
+  updateStarPicker(0);
+  document.getElementById('rName').value = '';
+  document.getElementById('rText').value = '';
+  document.getElementById('reviewOverlay').classList.add('open');
+}
+
+function pickStar(n) { selectedReviewStars=n; updateStarPicker(n); }
+function updateStarPicker(n) {
+  document.querySelectorAll('.spick').forEach((el,i) => {
+    el.classList.toggle('lit', i<n);
+    el.style.color = i<n ? 'var(--gold)' : '#2a3a5a';
+  });
+}
+
+function saveReview() {
+  const name = document.getElementById('rName').value.trim();
+  const text = document.getElementById('rText').value.trim();
+  const productId = parseInt(document.getElementById('rProduct').value);
+  if (!name||!text) { showToast('⚠️','Campos obrigatórios','Preencha nome e avaliação'); return; }
+  if (!selectedReviewStars) { showToast('⚠️','Selecione uma nota','Toque nas estrelas'); return; }
+  const d = new Date();
+  reviews.push({ id:nextRevId++, name, productId, stars:selectedReviewStars, text, date:`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}` });
+  closeSheet('reviewOverlay');
+  renderReviewsList();
+  renderProducts();
+  if (currentPP && currentPP.id === productId) renderPPReviews(currentPP);
+  showToast('⭐','Avaliação publicada!','Obrigado pela opinião');
+}
+
+// =========== ADMIN ===========
+function openAdmin() { document.getElementById('adminOverlay').classList.add('open'); }
+
+function handleAdminPhotos(input) {
+  const files = Array.from(input.files);
+  let done = 0;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      adminPhotos.push(e.target.result);
+      done++;
+      if (done === files.length) renderAdminThumbs();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderAdminThumbs() {
+  const wrap = document.getElementById('adminThumbsPreview');
+  wrap.innerHTML = adminPhotos.map((ph,i) => `
+    <div class="thumb-prev">
+      <img src="${ph}" alt="">
+      <button class="thumb-del" onclick="removeAdminPhoto(${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function removeAdminPhoto(i) {
+  adminPhotos.splice(i,1);
+  renderAdminThumbs();
+}
+
+function selEmoji(el, emoji) {
+  document.querySelectorAll('.eopt').forEach(e => e.classList.remove('sel'));
+  el.classList.add('sel');
+  selectedEmoji = emoji;
+}
+
+function saveProduct() {
+  const name = document.getElementById('pName').value.trim();
+  const price = parseFloat(document.getElementById('pPrice').value);
+  if (!name || isNaN(price)||price<=0) { showToast('⚠️','Dados inválidos','Preencha nome e preço'); return; }
+  const oldPrice = parseFloat(document.getElementById('pOldPrice').value)||null;
+  const badge = document.getElementById('pBadge').value;
+  const rating = Math.min(5,Math.max(1,parseInt(document.getElementById('pRating').value)||5));
+  const np = {
+    id:nextId++, name,
+    brand: document.getElementById('pBrand').value.trim(),
+    category: document.getElementById('pCategory').value,
+    price, oldPrice,
+    emoji: selectedEmoji,
+    photos: [...adminPhotos],
+    badge, rating,
+    baseReviews: 0,
+    desc: document.getElementById('pDesc').value.trim(),
+  };
+  products.unshift(np);
+  adminPhotos = [];
+  renderAdminThumbs();
+  ['pName','pBrand','pPrice','pOldPrice','pDesc'].forEach(i => document.getElementById(i).value='');
+  document.getElementById('pBadge').value='';
+  document.getElementById('pRating').value=5;
+  document.getElementById('pPhotos').value='';
+  closeSheet('adminOverlay');
+  renderProducts();
+  showToast('✅','Produto publicado!',np.name);
+}
+
+// =========== CART ===========
+function addToCart(id) {
+  const p = products.find(x => x.id===id);
+  if (!p) return;
+  const ex = cart.find(x => x.id===id);
+  if (ex) ex.qty++;
+  else cart.push({...p,qty:1});
+  updateCartUI();
+  showToast('🛒','Adicionado ao carrinho!',p.name);
+}
+
+function removeFromCart(id) { cart=cart.filter(x=>x.id!==id); updateCartUI(); }
+function changeQty(id,d) {
+  const item=cart.find(x=>x.id===id);
+  if (!item) return;
+  item.qty+=d;
+  if (item.qty<=0) removeFromCart(id);
+  else updateCartUI();
+}
+function clearCart() { cart=[]; updateCartUI(); }
+
+function updateCartUI() {
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartBadge').textContent = count;
+  document.getElementById('cartBadge2').textContent = count;
+  document.getElementById('cartTotal').textContent = 'R$ '+fmt(total);
+
+  const wrap = document.getElementById('cartItemsWrap');
+  const empty = document.getElementById('emptyCart');
+
+  if (!cart.length) {
+    wrap.innerHTML='';
+    wrap.appendChild(empty);
+    empty.style.display='flex';
+    return;
+  }
+  empty.style.display='none';
+  wrap.querySelectorAll('.citem').forEach(e=>e.remove());
+  cart.forEach(item => {
+    const div = document.createElement('div');
+    div.className='citem';
+    const ph = item.photos&&item.photos.length ? `<img src="${item.photos[0]}" alt="">` : item.emoji;
+    div.innerHTML=`
+      <div class="citem-img">${ph}</div>
+      <div class="citem-info">
+        <div class="citem-name">${item.name}</div>
+        <div class="citem-price">R$ ${fmt(item.price)}</div>
+        <div class="citem-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},+1)">+</button>
+        </div>
+      </div>
+      <button class="citem-del" onclick="removeFromCart(${item.id})">✕</button>`;
+    wrap.appendChild(div);
+  });
+}
+
+function openCart() { document.getElementById('cartOverlay').classList.add('open'); }
+function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); }
+function closeCartOutside(e) { if (e.target===document.getElementById('cartOverlay')) closeCart(); }
+
+// =========== CHECKOUT ===========
+function openCheckout() {
+  if (!cart.length) { showToast('⚠️','Carrinho vazio','Adicione produtos primeiro'); return; }
+  closeCart();
+  document.getElementById('checkoutForm').style.display='block';
+  document.getElementById('successBox').classList.remove('show');
+  document.getElementById('checkoutOverlay').classList.add('open');
+}
+
+function finishOrder() {
+  const name=document.getElementById('cName').value.trim();
+  const email=document.getElementById('cEmail').value.trim();
+  const address=document.getElementById('cAddress').value.trim();
+  if (!name||!email||!address) { showToast('⚠️','Campos obrigatórios','Preencha nome, e-mail e endereço'); return; }
+  document.getElementById('checkoutForm').style.display='none';
+  document.getElementById('successBox').classList.add('show');
+}
+
+// =========== SHEETS ===========
+function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+function closeSheetOutside(e,id) { if (e.target===document.getElementById(id)) closeSheet(id); }
+
+// =========== TOAST ===========
+function showToast(icon, title, sub) {
+  const t=document.getElementById('toast');
+  document.getElementById('toastIcon').textContent=icon;
+  document.getElementById('toastTitle').textContent=title;
+  document.getElementById('toastSub').textContent=sub;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// =========== INIT ===========
+renderProducts();
+renderReviewsList();
+</script>
+</body>
+</html>
